@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface: 250 250 250;
+    --surface-muted: 243 244 246;
+    --ink: 17 24 39;
+    --ink-muted: 75 85 99;
+    --accent: 55 65 81;
+    --accent-hover: 31 41 55;
+    --grid-line: 209 213 219;
+    --ring-focus: 107 114 128;
+  }
+
+  .dark {
+    --surface: 17 24 39;
+    --surface-muted: 31 41 55;
+    --ink: 249 250 251;
+    --ink-muted: 156 163 175;
+    --accent: 209 213 219;
+    --accent-hover: 243 244 246;
+    --grid-line: 55 65 81;
+    --ring-focus: 156 163 175;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink antialiased;
+    background-size: 48px 48px;
+    @apply bg-grid-pattern;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
