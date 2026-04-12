@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 
 const fade = {
@@ -8,6 +9,8 @@ const fade = {
 }
 
 export default function About() {
+  const [photoOk, setPhotoOk] = useState(true)
+
   return (
     <section
       id="sobre-mi"
@@ -30,17 +33,26 @@ export default function About() {
             className="lg:col-span-5"
           >
             <div className="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-gray-200 to-gray-400 shadow-xl dark:border-gray-600 dark:from-gray-700 dark:to-gray-900 lg:mx-0">
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
-                <div className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-white/80 bg-gray-600 text-3xl font-bold text-white shadow-inner dark:border-gray-800 dark:bg-gray-500">
-                  MP
+              {photoOk ? (
+                <img
+                  src="/profile.jpg"
+                  alt="Marcos Nahuel Pérez"
+                  className="h-full w-full object-cover object-top"
+                  onError={() => setPhotoOk(false)}
+                />
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
+                  <div className="flex h-28 w-28 items-center justify-center rounded-full border-4 border-white/80 bg-gray-600 text-3xl font-bold text-white shadow-inner dark:border-gray-800 dark:bg-gray-500">
+                    MP
+                  </div>
+                  <p className="mt-6 text-sm font-medium text-gray-800 dark:text-gray-200">
+                    Foto próximamente
+                  </p>
+                  <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
+                    Guardá tu foto como <code className="rounded bg-black/10 px-1 dark:bg-white/10">public/profile.jpg</code>
+                  </p>
                 </div>
-                <p className="mt-6 text-sm font-medium text-gray-800 dark:text-gray-200">
-                  Foto próximamente
-                </p>
-                <p className="mt-1 text-xs text-gray-600 dark:text-gray-400">
-                  Placeholder — reemplazá por tu imagen en <code className="rounded bg-black/10 px-1 dark:bg-white/10">public/profile.jpg</code>
-                </p>
-              </div>
+              )}
             </div>
           </motion.div>
 
